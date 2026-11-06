@@ -3,391 +3,543 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Majid Khan — AI/ML Engineer & GAN Researcher. Generative AI, Healthcare Data Synthesis, Big Data.">
+  <title>Majid Khan · Generative models for medical signals</title>
+  <meta name="description" content="Majid Khan is a machine learning researcher building GANs that synthesize realistic ECG signals. MSc Data Science at NUST MISIS, Moscow. Open to PhD positions in generative modeling.">
   <meta name="author" content="Majid Khan">
-  <title>Majid Khan — AI/ML Engineer & Researcher</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://majid0110.github.io/">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Majid Khan · Generative models for medical signals">
+  <meta property="og:description" content="GANs that synthesize realistic ECG signals for medical AI. Paper under revision at Pattern Recognition. Open to PhD positions.">
+  <meta property="og:url" content="https://majid0110.github.io/">
+  <meta property="og:image" content="https://majid0110.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@majid_0110">
+  <meta name="twitter:title" content="Majid Khan · Generative models for medical signals">
+  <meta name="twitter:description" content="GANs that synthesize realistic ECG signals for medical AI. Open to PhD positions.">
+  <meta name="twitter:image" content="https://majid0110.github.io/og.png">
+
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/phosphor/style.css">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Majid Khan",
+    "url": "https://majid0110.github.io/",
+    "jobTitle": "Machine learning researcher",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "NUST MISIS" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Abdul Wali Khan University Mardan" },
+      { "@type": "CollegeOrUniversity", "name": "University of Engineering and Technology Mardan" }
+    ],
+    "knowsAbout": ["Generative adversarial networks", "ECG synthesis", "Time series modeling", "Deep learning"],
+    "sameAs": [
+      "https://github.com/majid0110",
+      "https://linkedin.com/in/majid0110",
+      "https://scholar.google.com/citations?user=rMFT2MgAAAAJ",
+      "https://researchgate.net/profile/Majid-Khan-85",
+      "https://kaggle.com/majid0110",
+      "https://x.com/majid_0110"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Are you looking for a PhD position?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. I am looking for a PhD position in generative modeling, time series, or machine learning for biomedical signals, and I am open to programs outside Russia." } },
+      { "@type": "Question", "name": "What is the status of your GAN paper?", "acceptedAnswer": { "@type": "Answer", "text": "It is under revision at Pattern Recognition (Elsevier). The full training code is already public on GitHub." } },
+      { "@type": "Question", "name": "What makes your GAN architecture different?", "acceptedAnswer": { "@type": "Answer", "text": "The generator uses Conv1DTranspose layers to upsample noise into a full ECG sequence. The discriminator is InceptionTime, which runs convolutions with several kernel lengths in parallel, so it judges both sharp QRS peaks and the slower P and T waves." } },
+      { "@type": "Question", "name": "Where are you studying now?", "acceptedAnswer": { "@type": "Answer", "text": "I am an MSc Data Science student at NUST MISIS in Moscow (2025 to 2027). Before that I completed an MS in Computer Science at Abdul Wali Khan University Mardan with a thesis grade of 4.0 out of 4.0." } },
+      { "@type": "Question", "name": "Do you have industry experience?", "acceptedAnswer": { "@type": "Answer", "text": "Two years as a Machine Learning Engineer at RegexByte IT Solutions, six months of part time penetration testing at Secure Purple, plus earlier work at Mindstorm Studios and UNDP." } },
+      { "@type": "Question", "name": "Which languages do you speak?", "acceptedAnswer": { "@type": "Answer", "text": "Urdu (native), English, and Pashto." } },
+      { "@type": "Question", "name": "What is the fastest way to reach you?", "acceptedAnswer": { "@type": "Answer", "text": "Email maajid.kkhan@gmail.com or use the contact form on this page." } }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a href="#main" class="skip-link button-sm">Skip to content</a>
 
   <!-- NAV -->
-  <nav id="nav">
-    <div class="nav-wrap">
-      <a href="#top" class="logo" aria-label="Home">Majid</a>
-      <ul id="nav-menu" role="list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#publications">Papers</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact" class="nav-cta">Contact</a></li>
+  <header class="nav">
+    <nav class="nav-bar" aria-label="Main">
+      <a href="#top" class="nav-logo title-4" aria-label="Majid Khan, back to top">
+        <span class="mark caption-3" aria-hidden="true">MK</span>
+        Majid Khan
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#research" class="body-5">Research</a></li>
+        <li><a href="#publication" class="body-5">Paper</a></li>
+        <li><a href="#projects" class="body-5">Projects</a></li>
+        <li><a href="#experience" class="body-5">Experience</a></li>
+        <li><a href="#faq" class="body-5">FAQ</a></li>
       </ul>
-      <button id="menu-btn" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
+      <a href="#contact" class="btn btn-primary button-sm nav-cta">Contact</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
       </button>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <header id="top">
-    <canvas id="webgl" aria-hidden="true"></canvas>
-    <div class="container hero-content">
-      <div class="hero-badge">
-        <span class="pulse-dot"></span>
-        Open to Research Collaboration
-      </div>
-      <p class="hero-eye">Hello, I'm</p>
-      <h1>Majid<br><em>Khan</em></h1>
-      <div class="typer-wrap">
-        <span class="ty-prompt">›</span>
-        <span id="typer"></span><span class="ty-cur" aria-hidden="true">|</span>
-      </div>
-      <p class="hero-bio">
-        AI/ML Engineer &amp; Researcher building intelligent systems at the frontier of
-        <strong>Generative AI</strong>, <strong>Healthcare Data Synthesis</strong>,
-        and <strong>Big Data Engineering</strong>.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary">View My Work <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-        <a href="#contact" class="btn-outline-hero">Get In Touch</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hs"><strong><span class="count" data-to="4">4</span><sup>+</sup></strong><span>Years Exp.</span></div>
-        <div class="hs-sep"></div>
-        <div class="hs"><strong><span class="count" data-to="6">6</span></strong><span>Projects</span></div>
-        <div class="hs-sep"></div>
-        <div class="hs"><strong><span class="count" data-to="2">2</span></strong><span>MSc Degrees</span></div>
-      </div>
-    </div>
-    <div class="scroll-hint" aria-hidden="true">
-      <div class="sh-line"></div>
-      <span>scroll</span>
-    </div>
+    </nav>
   </header>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <p class="sec-tag">About Me</p>
-      <div class="about-grid">
-        <div class="about-left">
-          <h2 class="sec-title">Bridging Research<br><em>&amp; Engineering</em></h2>
-          <p>I'm an AI/ML Engineer and researcher with dual Master's degrees — currently pursuing <strong>MSc Data Science at NUST MISIS, Moscow</strong> and completing <strong>MSc Computer Science at AWKUM, Pakistan</strong>, where my thesis focuses on Generative Adversarial Networks for privacy-preserving healthcare data synthesis.</p>
-          <p>With 4+ years spanning ML engineering, full-stack development, and certified cybersecurity, I build production-grade AI systems while exploring novel deep learning architectures — currently Conv1DTranspose generators with InceptionTime discriminators for physiological signal synthesis.</p>
-          <div class="badge-row">
-            <span class="badge b-indigo">CEH Certified</span>
-            <span class="badge b-green">MSc Data Science</span>
-            <span class="badge b-coral">GAN Researcher</span>
-            <span class="badge b-cyan">Open to Collab</span>
-          </div>
-          <div class="link-row">
-            <a href="https://github.com/majid0110" target="_blank" rel="noopener" class="text-link">
-              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <a href="https://linkedin.com/in/majid0110" target="_blank" rel="noopener" class="text-link">
-              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
-            </a>
-            <a href="https://scholar.google.com/citations?user=rMFT2MgAAAAJ" target="_blank" rel="noopener" class="text-link">
-              <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
-              Scholar
-            </a>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="#research" class="heading-5">Research</a>
+    <a href="#publication" class="heading-5">Paper</a>
+    <a href="#projects" class="heading-5">Projects</a>
+    <a href="#experience" class="heading-5">Experience</a>
+    <a href="#faq" class="heading-5">FAQ</a>
+    <a href="#contact" class="btn btn-primary button-md">Discuss a research position</a>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="hero-tag caption-1"><span class="status-dot" aria-hidden="true"></span>Open to PhD positions in generative modeling</p>
+          <h1 id="hero-title" class="heading-1">I build GANs that write<br> realistic heartbeats</h1>
+          <p class="hero-sub body-3">I am Majid Khan, a machine learning researcher and MSc Data Science student at NUST MISIS in Moscow. My GAN produces realistic ECG signals, so medical models can train on more data than any one hospital can share.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary button-md">Discuss a research position <i class="ph ph-arrow-right arrow" aria-hidden="true"></i></a>
+            <p class="proof caption-2"><i class="ph ph-article" aria-hidden="true"></i><span>Paper under revision at <strong>Pattern Recognition</strong> (Elsevier)</span></p>
           </div>
         </div>
-        <div class="edu-col">
-          <h3 class="col-title">Education</h3>
-          <div class="edu-list">
+
+        <figure class="figure" data-reveal aria-labelledby="fig-cap">
+          <div class="figure-inner">
+            <div class="figure-head">
+              <p id="fig-cap" class="title-4">Real and generated ECG, four beats</p>
+              <div class="legend caption-4" aria-hidden="true">
+                <span><i class="swatch"></i>Real</span>
+                <span><i class="swatch gen"></i>Generated</span>
+              </div>
+            </div>
+            <div class="trace-row">
+              <span class="caption-4 dim mono">real</span>
+              <svg viewBox="0 0 560 76" role="img" aria-label="Real ECG trace">
+                <line class="grid-line" x1="0" y1="60" x2="560" y2="60"/>
+                <path class="trace-real" d="M0.0,60.0 L1.2,60.0 L2.3,60.0 L3.5,60.0 L4.7,60.0 L5.8,60.0 L7.0,60.0 L8.2,60.0 L9.3,60.0 L10.5,60.0 L11.7,60.0 L12.8,60.0 L14.0,60.0 L15.2,59.9 L16.3,59.8 L17.5,59.5 L18.7,59.0 L19.8,58.3 L21.0,57.3 L22.2,56.2 L23.3,55.2 L24.5,54.6 L25.7,54.5 L26.8,55.0 L28.0,56.0 L29.2,57.1 L30.3,58.1 L31.5,58.9 L32.7,59.4 L33.8,59.7 L35.0,59.9 L36.2,60.0 L37.3,60.0 L38.5,60.0 L39.7,60.0 L40.8,60.0 L42.0,60.0 L43.2,60.0 L44.3,60.0 L45.5,60.0 L46.7,60.0 L47.8,60.4 L49.0,62.5 L50.2,65.4 L51.3,63.7 L52.5,58.9 L53.7,48.6 L54.8,27.5 L56.0,14.0 L57.2,27.6 L58.3,49.2 L59.5,61.3 L60.7,67.9 L61.8,70.0 L63.0,66.1 L64.2,61.9 L65.3,60.3 L66.5,60.0 L67.7,60.0 L68.8,60.0 L70.0,60.0 L71.2,60.0 L72.3,59.9 L73.5,59.9 L74.7,59.8 L75.8,59.6 L77.0,59.4 L78.2,59.0 L79.3,58.5 L80.5,57.8 L81.7,57.0 L82.8,55.9 L84.0,54.7 L85.2,53.3 L86.3,51.9 L87.5,50.5 L88.7,49.2 L89.8,48.1 L91.0,47.4 L92.2,47.1 L93.3,47.3 L94.5,47.8 L95.7,48.7 L96.8,49.9 L98.0,51.3 L99.2,52.8 L100.3,54.2 L101.5,55.5 L102.7,56.6 L103.8,57.5 L105.0,58.3 L106.2,58.8 L107.3,59.2 L108.5,59.5 L109.7,59.7 L110.8,59.8 L112.0,59.9 L113.2,59.9 L114.3,60.0 L115.5,60.0 L116.7,60.0 L117.8,60.0 L119.0,60.0 L120.2,60.0 L121.3,60.0 L122.5,60.0 L123.7,60.0 L124.8,60.0 L126.0,60.0 L127.2,60.0 L128.3,60.0 L129.5,60.0 L130.7,60.0 L131.8,60.0 L133.0,60.0 L134.2,60.0 L135.3,60.0 L136.5,60.0 L137.7,60.0 L138.8,60.0 L140.0,60.0 L141.2,60.0 L142.3,60.0 L143.5,60.0 L144.7,60.0 L145.8,60.0 L147.0,60.0 L148.2,60.0 L149.3,60.0 L150.5,60.0 L151.7,60.0 L152.8,60.0 L154.0,60.0 L155.2,59.9 L156.3,59.8 L157.5,59.5 L158.7,59.0 L159.8,58.3 L161.0,57.3 L162.2,56.2 L163.3,55.2 L164.5,54.6 L165.7,54.5 L166.8,55.0 L168.0,56.0 L169.2,57.1 L170.3,58.1 L171.5,58.9 L172.7,59.4 L173.8,59.7 L175.0,59.9 L176.2,60.0 L177.3,60.0 L178.5,60.0 L179.7,60.0 L180.8,60.0 L182.0,60.0 L183.2,60.0 L184.3,60.0 L185.5,60.0 L186.7,60.0 L187.8,60.4 L189.0,62.5 L190.2,65.4 L191.3,63.7 L192.5,58.9 L193.7,48.6 L194.8,27.5 L196.0,14.0 L197.2,27.6 L198.3,49.2 L199.5,61.3 L200.7,67.9 L201.8,70.0 L203.0,66.1 L204.2,61.9 L205.3,60.3 L206.5,60.0 L207.7,60.0 L208.8,60.0 L210.0,60.0 L211.2,60.0 L212.3,59.9 L213.5,59.9 L214.7,59.8 L215.8,59.6 L217.0,59.4 L218.2,59.0 L219.3,58.5 L220.5,57.8 L221.7,57.0 L222.8,55.9 L224.0,54.7 L225.2,53.3 L226.3,51.9 L227.5,50.5 L228.7,49.2 L229.8,48.1 L231.0,47.4 L232.2,47.1 L233.3,47.3 L234.5,47.8 L235.7,48.7 L236.8,49.9 L238.0,51.3 L239.2,52.8 L240.3,54.2 L241.5,55.5 L242.7,56.6 L243.8,57.5 L245.0,58.3 L246.2,58.8 L247.3,59.2 L248.5,59.5 L249.7,59.7 L250.8,59.8 L252.0,59.9 L253.2,59.9 L254.3,60.0 L255.5,60.0 L256.7,60.0 L257.8,60.0 L259.0,60.0 L260.2,60.0 L261.3,60.0 L262.5,60.0 L263.7,60.0 L264.8,60.0 L266.0,60.0 L267.2,60.0 L268.3,60.0 L269.5,60.0 L270.7,60.0 L271.8,60.0 L273.0,60.0 L274.2,60.0 L275.3,60.0 L276.5,60.0 L277.7,60.0 L278.8,60.0 L280.0,60.0 L281.2,60.0 L282.3,60.0 L283.5,60.0 L284.7,60.0 L285.8,60.0 L287.0,60.0 L288.2,60.0 L289.3,60.0 L290.5,60.0 L291.7,60.0 L292.8,60.0 L294.0,60.0 L295.2,59.9 L296.3,59.8 L297.5,59.5 L298.7,59.0 L299.8,58.3 L301.0,57.3 L302.2,56.2 L303.3,55.2 L304.5,54.6 L305.7,54.5 L306.8,55.0 L308.0,56.0 L309.2,57.1 L310.3,58.1 L311.5,58.9 L312.7,59.4 L313.8,59.7 L315.0,59.9 L316.2,60.0 L317.3,60.0 L318.5,60.0 L319.7,60.0 L320.8,60.0 L322.0,60.0 L323.2,60.0 L324.3,60.0 L325.5,60.0 L326.7,60.0 L327.8,60.4 L329.0,62.5 L330.2,65.4 L331.3,63.7 L332.5,58.9 L333.7,48.6 L334.8,27.5 L336.0,14.0 L337.2,27.6 L338.3,49.2 L339.5,61.3 L340.7,67.9 L341.8,70.0 L343.0,66.1 L344.2,61.9 L345.3,60.3 L346.5,60.0 L347.7,60.0 L348.8,60.0 L350.0,60.0 L351.2,60.0 L352.3,59.9 L353.5,59.9 L354.7,59.8 L355.8,59.6 L357.0,59.4 L358.2,59.0 L359.3,58.5 L360.5,57.8 L361.7,57.0 L362.8,55.9 L364.0,54.7 L365.2,53.3 L366.3,51.9 L367.5,50.5 L368.7,49.2 L369.8,48.1 L371.0,47.4 L372.2,47.1 L373.3,47.3 L374.5,47.8 L375.7,48.7 L376.8,49.9 L378.0,51.3 L379.2,52.8 L380.3,54.2 L381.5,55.5 L382.7,56.6 L383.8,57.5 L385.0,58.3 L386.2,58.8 L387.3,59.2 L388.5,59.5 L389.7,59.7 L390.8,59.8 L392.0,59.9 L393.2,59.9 L394.3,60.0 L395.5,60.0 L396.7,60.0 L397.8,60.0 L399.0,60.0 L400.2,60.0 L401.3,60.0 L402.5,60.0 L403.7,60.0 L404.8,60.0 L406.0,60.0 L407.2,60.0 L408.3,60.0 L409.5,60.0 L410.7,60.0 L411.8,60.0 L413.0,60.0 L414.2,60.0 L415.3,60.0 L416.5,60.0 L417.7,60.0 L418.8,60.0 L420.0,60.0 L421.2,60.0 L422.3,60.0 L423.5,60.0 L424.7,60.0 L425.8,60.0 L427.0,60.0 L428.2,60.0 L429.3,60.0 L430.5,60.0 L431.7,60.0 L432.8,60.0 L434.0,60.0 L435.2,59.9 L436.3,59.8 L437.5,59.5 L438.7,59.0 L439.8,58.3 L441.0,57.3 L442.2,56.2 L443.3,55.2 L444.5,54.6 L445.7,54.5 L446.8,55.0 L448.0,56.0 L449.2,57.1 L450.3,58.1 L451.5,58.9 L452.7,59.4 L453.8,59.7 L455.0,59.9 L456.2,60.0 L457.3,60.0 L458.5,60.0 L459.7,60.0 L460.8,60.0 L462.0,60.0 L463.2,60.0 L464.3,60.0 L465.5,60.0 L466.7,60.0 L467.8,60.4 L469.0,62.5 L470.2,65.4 L471.3,63.7 L472.5,58.9 L473.7,48.6 L474.8,27.5 L476.0,14.0 L477.2,27.6 L478.3,49.2 L479.5,61.3 L480.7,67.9 L481.8,70.0 L483.0,66.1 L484.2,61.9 L485.3,60.3 L486.5,60.0 L487.7,60.0 L488.8,60.0 L490.0,60.0 L491.2,60.0 L492.3,59.9 L493.5,59.9 L494.7,59.8 L495.8,59.6 L497.0,59.4 L498.2,59.0 L499.3,58.5 L500.5,57.8 L501.7,57.0 L502.8,55.9 L504.0,54.7 L505.2,53.3 L506.3,51.9 L507.5,50.5 L508.7,49.2 L509.8,48.1 L511.0,47.4 L512.2,47.1 L513.3,47.3 L514.5,47.8 L515.7,48.7 L516.8,49.9 L518.0,51.3 L519.2,52.8 L520.3,54.2 L521.5,55.5 L522.7,56.6 L523.8,57.5 L525.0,58.3 L526.2,58.8 L527.3,59.2 L528.5,59.5 L529.7,59.7 L530.8,59.8 L532.0,59.9 L533.2,59.9 L534.3,60.0 L535.5,60.0 L536.7,60.0 L537.8,60.0 L539.0,60.0 L540.2,60.0 L541.3,60.0 L542.5,60.0 L543.7,60.0 L544.8,60.0 L546.0,60.0 L547.2,60.0 L548.3,60.0 L549.5,60.0 L550.7,60.0 L551.8,60.0 L553.0,60.0 L554.2,60.0 L555.3,60.0 L556.5,60.0 L557.7,60.0 L558.8,60.0 L560.0,60.0" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="trace-row">
+              <span class="caption-4 dim mono">generated</span>
+              <svg viewBox="0 0 560 76" role="img" aria-label="Generated ECG trace that closely follows the real one">
+                <line class="grid-line" x1="0" y1="60" x2="560" y2="60"/>
+                <path class="trace-gen" d="M0.0,59.8 L1.2,59.6 L2.3,60.2 L3.5,59.5 L4.7,60.0 L5.8,59.8 L7.0,59.5 L8.2,60.0 L9.3,59.4 L10.5,59.9 L11.7,59.5 L12.8,59.5 L14.0,59.9 L15.2,60.3 L16.3,59.4 L17.5,59.2 L18.7,59.3 L19.8,59.1 L21.0,57.8 L22.2,56.6 L23.3,56.5 L24.5,54.8 L25.7,55.8 L26.8,55.5 L28.0,56.2 L29.2,57.1 L30.3,58.2 L31.5,59.4 L32.7,59.1 L33.8,59.9 L35.0,60.1 L36.2,59.8 L37.3,60.0 L38.5,59.5 L39.7,59.5 L40.8,59.6 L42.0,60.2 L43.2,59.9 L44.3,59.8 L45.5,60.1 L46.7,60.0 L47.8,60.2 L49.0,62.9 L50.2,65.6 L51.3,63.4 L52.5,59.1 L53.7,49.2 L54.8,29.5 L56.0,16.5 L57.2,28.9 L58.3,50.3 L59.5,60.9 L60.7,67.8 L61.8,70.3 L63.0,65.7 L64.2,61.9 L65.3,59.7 L66.5,60.2 L67.7,60.3 L68.8,60.1 L70.0,60.4 L71.2,59.7 L72.3,60.2 L73.5,60.0 L74.7,59.9 L75.8,59.6 L77.0,59.8 L78.2,59.6 L79.3,58.6 L80.5,58.2 L81.7,56.8 L82.8,56.6 L84.0,55.4 L85.2,54.6 L86.3,53.1 L87.5,51.2 L88.7,50.1 L89.8,49.5 L91.0,48.1 L92.2,48.4 L93.3,48.1 L94.5,48.6 L95.7,49.3 L96.8,51.3 L98.0,51.7 L99.2,53.2 L100.3,54.6 L101.5,56.4 L102.7,56.4 L103.8,57.7 L105.0,58.5 L106.2,59.4 L107.3,59.7 L108.5,60.0 L109.7,59.5 L110.8,59.7 L112.0,59.7 L113.2,60.4 L114.3,60.5 L115.5,59.6 L116.7,59.6 L117.8,59.7 L119.0,59.7 L120.2,60.0 L121.3,60.1 L122.5,59.7 L123.7,59.4 L124.8,59.9 L126.0,59.8 L127.2,60.1 L128.3,60.5 L129.5,60.2 L130.7,60.0 L131.8,60.1 L133.0,60.2 L134.2,59.5 L135.3,60.5 L136.5,60.3 L137.7,60.4 L138.8,60.4 L140.0,59.9 L141.2,59.9 L142.3,59.5 L143.5,60.2 L144.7,59.5 L145.8,59.5 L147.0,59.7 L148.2,59.6 L149.3,59.8 L150.5,59.5 L151.7,59.4 L152.8,59.6 L154.0,59.5 L155.2,59.8 L156.3,59.3 L157.5,60.1 L158.7,59.5 L159.8,58.4 L161.0,57.9 L162.2,57.2 L163.3,56.6 L164.5,55.9 L165.7,56.7 L166.8,57.2 L168.0,57.2 L169.2,58.0 L170.3,58.2 L171.5,58.8 L172.7,59.4 L173.8,59.5 L175.0,60.3 L176.2,59.6 L177.3,59.4 L178.5,60.5 L179.7,60.0 L180.8,59.6 L182.0,60.1 L183.2,59.4 L184.3,60.0 L185.5,60.6 L186.7,60.5 L187.8,60.6 L189.0,62.2 L190.2,65.2 L191.3,63.3 L192.5,59.4 L193.7,49.3 L194.8,29.6 L196.0,16.3 L197.2,29.0 L198.3,50.2 L199.5,62.0 L200.7,68.4 L201.8,70.3 L203.0,66.5 L204.2,62.2 L205.3,60.0 L206.5,60.0 L207.7,59.8 L208.8,59.4 L210.0,59.4 L211.2,59.7 L212.3,59.6 L213.5,60.1 L214.7,60.3 L215.8,59.5 L217.0,59.8 L218.2,59.5 L219.3,59.0 L220.5,57.6 L221.7,56.5 L222.8,55.4 L224.0,54.0 L225.2,52.6 L226.3,51.6 L227.5,50.4 L228.7,49.0 L229.8,47.5 L231.0,46.9 L232.2,46.8 L233.3,46.0 L234.5,47.3 L235.7,48.6 L236.8,49.7 L238.0,51.1 L239.2,52.3 L240.3,53.5 L241.5,55.6 L242.7,56.2 L243.8,57.7 L245.0,58.7 L246.2,58.6 L247.3,59.1 L248.5,60.0 L249.7,60.0 L250.8,59.4 L252.0,59.4 L253.2,59.5 L254.3,60.5 L255.5,60.4 L256.7,59.6 L257.8,60.4 L259.0,60.6 L260.2,60.2 L261.3,59.8 L262.5,60.1 L263.7,59.6 L264.8,59.4 L266.0,60.6 L267.2,60.2 L268.3,60.0 L269.5,60.5 L270.7,59.9 L271.8,60.4 L273.0,60.4 L274.2,59.7 L275.3,59.7 L276.5,59.8 L277.7,59.7 L278.8,60.1 L280.0,59.7 L281.2,59.9 L282.3,59.6 L283.5,60.5 L284.7,59.8 L285.8,59.9 L287.0,60.1 L288.2,60.5 L289.3,59.9 L290.5,60.5 L291.7,60.0 L292.8,60.0 L294.0,60.0 L295.2,59.3 L296.3,59.7 L297.5,59.1 L298.7,58.4 L299.8,58.6 L301.0,56.8 L302.2,56.0 L303.3,55.2 L304.5,54.4 L305.7,54.1 L306.8,54.8 L308.0,55.9 L309.2,57.3 L310.3,57.6 L311.5,58.9 L312.7,59.1 L313.8,59.5 L315.0,60.2 L316.2,60.0 L317.3,60.1 L318.5,60.3 L319.7,60.5 L320.8,59.9 L322.0,60.1 L323.2,60.0 L324.3,60.0 L325.5,60.2 L326.7,60.0 L327.8,60.4 L329.0,62.5 L330.2,65.9 L331.3,64.0 L332.5,59.4 L333.7,49.1 L334.8,27.0 L336.0,13.8 L337.2,27.9 L338.3,49.5 L339.5,60.8 L340.7,67.5 L341.8,69.9 L343.0,65.6 L344.2,61.6 L345.3,59.8 L346.5,60.2 L347.7,60.3 L348.8,60.5 L350.0,59.6 L351.2,60.2 L352.3,60.1 L353.5,59.4 L354.7,60.2 L355.8,60.1 L357.0,58.9 L358.2,59.4 L359.3,58.2 L360.5,57.5 L361.7,57.1 L362.8,55.8 L364.0,53.6 L365.2,52.3 L366.3,50.8 L367.5,48.9 L368.7,47.3 L369.8,46.3 L371.0,45.9 L372.2,44.7 L373.3,45.5 L374.5,46.0 L375.7,46.6 L376.8,48.3 L378.0,50.2 L379.2,51.8 L380.3,52.8 L381.5,55.4 L382.7,56.4 L383.8,57.7 L385.0,57.5 L386.2,58.4 L387.3,58.6 L388.5,59.8 L389.7,59.4 L390.8,59.4 L392.0,59.8 L393.2,60.4 L394.3,60.3 L395.5,59.7 L396.7,59.6 L397.8,60.5 L399.0,60.1 L400.2,60.2 L401.3,59.5 L402.5,59.5 L403.7,60.2 L404.8,59.9 L406.0,59.5 L407.2,60.5 L408.3,60.2 L409.5,60.4 L410.7,59.5 L411.8,60.4 L413.0,59.5 L414.2,60.4 L415.3,59.9 L416.5,59.8 L417.7,60.1 L418.8,60.5 L420.0,59.7 L421.2,59.6 L422.3,60.0 L423.5,59.7 L424.7,59.5 L425.8,59.6 L427.0,59.5 L428.2,59.6 L429.3,59.8 L430.5,59.8 L431.7,60.3 L432.8,59.7 L434.0,60.0 L435.2,59.5 L436.3,59.6 L437.5,58.9 L438.7,58.6 L439.8,57.5 L441.0,57.2 L442.2,55.8 L443.3,54.2 L444.5,53.8 L445.7,54.3 L446.8,53.9 L448.0,55.8 L449.2,56.6 L450.3,57.9 L451.5,59.2 L452.7,59.2 L453.8,59.7 L455.0,60.1 L456.2,60.5 L457.3,59.8 L458.5,60.4 L459.7,60.2 L460.8,60.2 L462.0,59.9 L463.2,59.8 L464.3,59.5 L465.5,59.6 L466.7,59.5 L467.8,60.7 L469.0,62.2 L470.2,65.0 L471.3,63.2 L472.5,59.6 L473.7,50.3 L474.8,31.4 L476.0,18.9 L477.2,30.9 L478.3,50.2 L479.5,61.4 L480.7,67.5 L481.8,69.9 L483.0,65.9 L484.2,62.4 L485.3,60.9 L486.5,60.1 L487.7,59.7 L488.8,60.5 L490.0,59.7 L491.2,59.8 L492.3,59.3 L493.5,59.7 L494.7,59.7 L495.8,59.5 L497.0,58.9 L498.2,58.8 L499.3,57.7 L500.5,57.2 L501.7,56.0 L502.8,55.2 L504.0,53.3 L505.2,51.7 L506.3,50.3 L507.5,48.6 L508.7,47.5 L509.8,46.3 L511.0,45.7 L512.2,45.2 L513.3,45.4 L514.5,46.3 L515.7,46.8 L516.8,48.1 L518.0,50.5 L519.2,51.2 L520.3,53.5 L521.5,54.9 L522.7,55.5 L523.8,57.5 L525.0,58.4 L526.2,58.8 L527.3,59.4 L528.5,59.8 L529.7,59.2 L530.8,59.8 L532.0,59.9 L533.2,60.3 L534.3,60.3 L535.5,60.4 L536.7,60.1 L537.8,60.5 L539.0,60.2 L540.2,60.2 L541.3,59.7 L542.5,59.4 L543.7,59.6 L544.8,59.8 L546.0,59.5 L547.2,60.4 L548.3,60.1 L549.5,60.2 L550.7,60.2 L551.8,60.2 L553.0,60.0 L554.2,59.4 L555.3,60.4 L556.5,60.3 L557.7,60.0 L558.8,60.0 L560.0,60.2" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="figure-foot caption-5">
+              <span class="mono">G: Conv1DTranspose</span>
+              <span class="mono">D: InceptionTime</span>
+              <span>Illustration of the method</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- TAGLINE REVEAL -->
+    <section class="tagline" aria-label="Research focus">
+      <div class="container">
+        <p class="heading-2" id="tagline-text">Medical AI is short on data, not ideas.<br> I train models that generate the signals it is missing.</p>
+      </div>
+    </section>
+
+    <!-- FEATURED RESEARCH -->
+    <section id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow caption-1">Featured research</p>
+          <h2 id="research-title" class="heading-2">How the ECG GAN works</h2>
+          <p class="body-3 muted">My MS thesis at Abdul Wali Khan University Mardan, graded 4.0 out of 4.0. It tackles a basic problem in physiological signal research: there is rarely enough labeled data, and real patient recordings are hard to share.</p>
+        </div>
+
+        <div class="feature">
+          <article class="card" data-reveal>
+            <dl class="meta-grid">
+              <div><dt class="caption-4">Role</dt><dd class="body-5">Lead researcher</dd></div>
+              <div><dt class="caption-4">Period</dt><dd class="body-5">2023 – 2025</dd></div>
+              <div><dt class="caption-4">Signal</dt><dd class="body-5">ECG</dd></div>
+            </dl>
+            <ul class="benefits">
+              <li><i class="ph ph-wave-sine" aria-hidden="true"></i><p class="body-6"><strong>Full sequence generation.</strong> A Conv1DTranspose generator upsamples random noise into a complete ECG trace in one pass.</p></li>
+              <li><i class="ph ph-magnifying-glass" aria-hidden="true"></i><p class="body-6"><strong>A critic that sees every time scale.</strong> The InceptionTime discriminator runs short and long kernels in parallel, so it checks sharp QRS peaks and slow T waves together.</p></li>
+              <li><i class="ph ph-lock-key" aria-hidden="true"></i><p class="body-6"><strong>More data, fewer privacy risks.</strong> Synthetic signals can enlarge small datasets for downstream models without passing around real recordings.</p></li>
+            </ul>
+            <div class="chip-list caption-4">
+              <span class="chip">Python</span><span class="chip">GANs</span><span class="chip">Conv1DTranspose</span><span class="chip">InceptionTime</span><span class="chip">Time series</span>
+            </div>
+            <div>
+              <a href="https://github.com/majid0110/Conv1DTranspose-InceptionTime-ECG-GAN" target="_blank" rel="noopener" class="btn btn-ghost button-sm"><i class="ph ph-github-logo" aria-hidden="true"></i>Read the code on GitHub</a>
+            </div>
+          </article>
+
+          <div class="card" data-reveal aria-label="Training loop of the GAN">
+            <p class="title-4" style="margin-bottom: var(--sp-200)">Training loop</p>
+            <div class="flow">
+              <div class="flow-node"><span class="body-5">Latent noise</span><small class="caption-5 mono">z ~ N(0, 1)</small></div>
+              <div class="flow-arrow" aria-hidden="true"><i class="ph ph-arrow-down"></i></div>
+              <div class="flow-node key"><span class="body-5">Generator</span><small class="caption-5 mono">Conv1DTranspose</small></div>
+              <div class="flow-arrow" aria-hidden="true"><i class="ph ph-arrow-down"></i></div>
+              <div class="flow-node"><span class="body-5">Synthetic ECG</span><small class="caption-5 mono">1D sequence</small></div>
+              <div class="flow-arrow" aria-hidden="true"><i class="ph ph-arrow-down"></i></div>
+              <div class="flow-node key"><span class="body-5">Discriminator</span><small class="caption-5 mono">InceptionTime</small></div>
+              <div class="flow-arrow" aria-hidden="true"><i class="ph ph-arrow-down"></i></div>
+              <div class="flow-node"><span class="body-5">Real or generated</span><small class="caption-5 mono">adversarial loss</small></div>
+              <p class="flow-loop caption-4"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i>Gradients flow back to both networks</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step" data-reveal>
+            <span class="step-num caption-3 mono">01</span>
+            <h3 class="title-2">Sample noise</h3>
+            <p class="body-6 muted">A random latent vector is the only input. Each sample gives a different heartbeat sequence.</p>
+          </div>
+          <div class="step" data-reveal>
+            <span class="step-num caption-3 mono">02</span>
+            <h3 class="title-2">Upsample into a signal</h3>
+            <p class="body-6 muted">Stacked Conv1DTranspose layers stretch the vector into a full length ECG trace.</p>
+          </div>
+          <div class="step" data-reveal>
+            <span class="step-num caption-3 mono">03</span>
+            <h3 class="title-2">Judge at many scales</h3>
+            <p class="body-6 muted">InceptionTime scores real against generated, and both networks improve from that feedback.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATION -->
+    <section id="publication" aria-labelledby="pub-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow caption-1">Publication</p>
+          <h2 id="pub-title" class="heading-2">From thesis to journal</h2>
+        </div>
+        <article class="card pub" data-reveal>
+          <div class="pub-top">
+            <span class="badge-status caption-3"><span class="status-dot" aria-hidden="true"></span>Under revision · 2026</span>
+            <span class="caption-2 dim">Pattern Recognition · Elsevier</span>
+          </div>
+          <h3 class="pub-title heading-5">High-Fidelity Physiological Signal Synthesis Using Generative Adversarial Networks with Conv1DTranspose Generator and InceptionTime Discriminator</h3>
+          <p class="pub-authors body-6 muted">R. Khan, A. Al-Rasheed, T. Alsaedi, <strong>M. Khan</strong>, F. Alturise, S. Alkhalaf</p>
+          <p class="body-6 muted" style="max-width: 680px">The paper is built on my MS thesis. It presents the GAN above for synthesizing realistic physiological signals, aimed at the data scarcity that limits medical machine learning.</p>
+          <div class="pub-links">
+            <a href="https://scholar.google.com/citations?user=rMFT2MgAAAAJ" target="_blank" rel="noopener" class="btn btn-ghost button-sm"><i class="ph ph-graduation-cap" aria-hidden="true"></i>Google Scholar</a>
+            <a href="https://researchgate.net/profile/Majid-Khan-85" target="_blank" rel="noopener" class="btn btn-ghost button-sm"><i class="ph ph-flask" aria-hidden="true"></i>ResearchGate</a>
+            <a href="https://github.com/majid0110/Conv1DTranspose-InceptionTime-ECG-GAN" target="_blank" rel="noopener" class="btn btn-ghost button-sm"><i class="ph ph-code" aria-hidden="true"></i>Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="proj-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow caption-1">Projects</p>
+          <h2 id="proj-title" class="heading-2">Models I have built</h2>
+          <p class="body-3 muted">Computer vision, time series, bioinformatics, and streaming data. Each one links to the code.</p>
+        </div>
+
+        <div class="proj-grid">
+          <a class="card proj" href="https://github.com/majid0110?tab=repositories" target="_blank" rel="noopener" data-reveal>
+            <div class="proj-top"><span class="proj-icon"><i class="ph ph-microscope" aria-hidden="true"></i></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+            <h3 class="title-2">Breast cancer histology classification</h3>
+            <p class="body-6 muted">A CNN that classifies breast tissue histology images by tumor type.</p>
+            <div class="chip-list caption-4"><span class="chip">CNN</span><span class="chip">Computer vision</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/majid0110?tab=repositories" target="_blank" rel="noopener" data-reveal>
+            <div class="proj-top"><span class="proj-icon"><i class="ph ph-dna" aria-hidden="true"></i></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+            <h3 class="title-2">DNA interacting residue prediction</h3>
+            <p class="body-6 muted">A machine learning model that predicts which protein residues bind to DNA.</p>
+            <div class="chip-list caption-4"><span class="chip">Bioinformatics</span><span class="chip">scikit learn</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/majid0110?tab=repositories" target="_blank" rel="noopener" data-reveal>
+            <div class="proj-top"><span class="proj-icon"><i class="ph ph-chart-line-up" aria-hidden="true"></i></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+            <h3 class="title-2">Stock market forecasting</h3>
+            <p class="body-6 muted">LSTM, ARIMA, Prophet, and linear regression compared on the same price series.</p>
+            <div class="chip-list caption-4"><span class="chip">LSTM</span><span class="chip">ARIMA</span><span class="chip">Prophet</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/majid0110?tab=repositories" target="_blank" rel="noopener" data-reveal>
+            <div class="proj-top"><span class="proj-icon"><i class="ph ph-scan" aria-hidden="true"></i></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+            <h3 class="title-2">Object detection with YOLO</h3>
+            <p class="body-6 muted">Real time object detection on images and video using YOLO and OpenCV.</p>
+            <div class="chip-list caption-4"><span class="chip">YOLO</span><span class="chip">OpenCV</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/majid0110?tab=repositories" target="_blank" rel="noopener" data-reveal>
+            <div class="proj-top"><span class="proj-icon"><i class="ph ph-chat-circle-text" aria-hidden="true"></i></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+            <h3 class="title-2">Real time tweet analysis</h3>
+            <p class="body-6 muted">A live capture pipeline that scores tweet sentiment and emotion and tracks trends.</p>
+            <div class="chip-list caption-4"><span class="chip">NLP</span><span class="chip">Twitter API</span></div>
+          </a>
+          <a class="card proj" href="https://github.com/majid0110?tab=repositories" target="_blank" rel="noopener" data-reveal>
+            <div class="proj-top"><span class="proj-icon"><i class="ph ph-flow-arrow" aria-hidden="true"></i></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+            <h3 class="title-2">Kafka streaming system</h3>
+            <p class="body-6 muted">Real time message streaming for distributed data pipelines, under 100 ms latency.</p>
+            <div class="chip-list caption-4"><span class="chip">Apache Kafka</span><span class="chip">Python</span></div>
+          </a>
+        </div>
+
+        <div class="also" data-reveal>
+          <h3 class="title-4 dim">Also built</h3>
+          <ul class="also-list">
+            <li><span class="title-4">Grape image classification</span><span class="caption-5 dim">CNN · computer vision</span></li>
+            <li><span class="title-4">Hospital management dashboard</span><span class="caption-5 dim">PHP · CodeIgniter · MySQL</span></li>
+            <li><span class="title-4">Car washing booking app</span><span class="caption-5 dim">Angular · Firebase</span></li>
+            <li><span class="title-4">ProViewGolf REST API</span><span class="caption-5 dim">PHP · PostgreSQL · Redis</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" aria-labelledby="exp-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow caption-1">Experience</p>
+          <h2 id="exp-title" class="heading-2">Research and industry</h2>
+        </div>
+        <ol class="timeline" role="list" style="padding: 0; list-style: none">
+          <li class="card job" data-reveal>
+            <div class="job-when caption-2"><span class="mono">2023 – 2025</span><span>Mardan, Pakistan</span></div>
+            <div class="job-body">
+              <h3 class="title-2">Graduate Researcher, Deep Generative Modeling</h3>
+              <p class="body-5 muted">Abdul Wali Khan University Mardan</p>
+              <ul class="body-6">
+                <li>Designed the Conv1DTranspose and InceptionTime GAN for high fidelity ECG synthesis</li>
+                <li>Released the full training code publicly on GitHub</li>
+              </ul>
+            </div>
+          </li>
+          <li class="card job" data-reveal>
+            <div class="job-when caption-2"><span class="mono">Sep 2022 – Sep 2024</span><span>Mardan, Pakistan</span></div>
+            <div class="job-body">
+              <h3 class="title-2">Machine Learning Engineer</h3>
+              <p class="body-5 muted">RegexByte IT Solutions and Consultancy Services</p>
+              <ul class="body-6">
+                <li>Built and deployed machine learning pipelines for real world client data</li>
+                <li>Led full stack development of AI integrated web applications and REST APIs</li>
+                <li>Shipped microservices with Docker and Jenkins CI/CD</li>
+              </ul>
+            </div>
+          </li>
+          <li class="card job" data-reveal>
+            <div class="job-when caption-2"><span>6 months, part time</span><span>Islamabad, Pakistan</span></div>
+            <div class="job-body">
+              <h3 class="title-2">Penetration Tester</h3>
+              <p class="body-5 muted">Secure Purple</p>
+              <ul class="body-6">
+                <li>Ran penetration tests for UET Peshawar and PEC</li>
+                <li>Wrote security reports with clear remediation steps</li>
+              </ul>
+            </div>
+          </li>
+          <li class="card job" data-reveal>
+            <div class="job-when caption-2"><span class="mono">Jul 2022 – Sep 2022</span></div>
+            <div class="job-body">
+              <h3 class="title-2">Programmer Intern</h3>
+              <p class="body-5 muted">Mindstorm Studios</p>
+              <ul class="body-6">
+                <li>Built responsive web applications and tuned database queries</li>
+              </ul>
+            </div>
+          </li>
+          <li class="card job" data-reveal>
+            <div class="job-when caption-2"><span class="mono">Jan 2021 – Mar 2021</span></div>
+            <div class="job-body">
+              <h3 class="title-2">Software Quality Assurance Trainee</h3>
+              <p class="body-5 muted">UNDP</p>
+              <ul class="body-6">
+                <li>Trained in testing methods and test automation workflows</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- EDUCATION AND SKILLS -->
+    <section id="education" aria-labelledby="edu-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow caption-1">Education and skills</p>
+          <h2 id="edu-title" class="heading-2">Background</h2>
+        </div>
+        <div class="two-col">
+          <div class="card edu" data-reveal>
             <div class="edu-item">
-              <div class="edu-dot active"></div>
-              <div class="edu-body">
-                <span class="edu-yr">2025 — 2027</span>
-                <strong>MSc Data Science</strong>
-                <span class="edu-inst">NUST MISIS · Moscow, Russia</span>
-                <span class="edu-note">Advanced ML · Big Data · Research</span>
-              </div>
+              <span class="caption-2 dim mono">2025 – 2027</span>
+              <h3 class="title-2">MSc Data Science</h3>
+              <p class="body-6 muted">NUST MISIS, Moscow</p>
             </div>
             <div class="edu-item">
-              <div class="edu-dot"></div>
-              <div class="edu-body">
-                <span class="edu-yr">2023 — 2025</span>
-                <strong>MSc Computer Science</strong>
-                <span class="edu-inst">AWKUM · Pakistan</span>
-                <span class="edu-note">Thesis: GANs for Healthcare</span>
-              </div>
+              <span class="caption-2 dim mono">2023 – 2025</span>
+              <h3 class="title-2">MS Computer Science</h3>
+              <p class="body-6 muted">Abdul Wali Khan University Mardan. Thesis: Generative Adversarial Networks for Synthetic Data Generation in Healthcare, graded 4.0 out of 4.0.</p>
             </div>
-            <div class="edu-item last">
-              <div class="edu-dot"></div>
-              <div class="edu-body">
-                <span class="edu-yr">2018 — 2022</span>
-                <strong>BSc Software Engineering</strong>
-                <span class="edu-inst">UET Mardan · Pakistan</span>
-                <span class="edu-note">Computer Software Engineering</span>
-              </div>
+            <div class="edu-item">
+              <span class="caption-2 dim mono">2018 – 2022</span>
+              <h3 class="title-2">BSc Computer Software Engineering</h3>
+              <p class="body-6 muted">University of Engineering and Technology Mardan</p>
+            </div>
+            <div class="edu-item">
+              <h3 class="title-4">Awards</h3>
+              <ul class="awards body-6">
+                <li><i class="ph ph-medal" aria-hidden="true"></i>Prime Minister Laptop Scheme, merit based, Government of Pakistan, 2025</li>
+                <li><i class="ph ph-medal" aria-hidden="true"></i>Open Doors Scholarship, 2024</li>
+              </ul>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="s-light">
-    <div class="container">
-      <p class="sec-tag">Technical Skills</p>
-      <h2 class="sec-title">Tools &amp; <em>Technologies</em></h2>
-      <div class="skills-grid">
-        <div class="sk-card">
-          <div class="sk-head"><span class="sk-ic i-indigo"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></span><h3>AI / Machine Learning</h3></div>
-          <div class="sk-tags"><span class="st hi">PyTorch</span><span class="st hi">GANs</span><span class="st">TensorFlow</span><span class="st">scikit-learn</span><span class="st">Keras</span><span class="st">OpenCV</span><span class="st">Pandas</span><span class="st">NumPy</span></div>
-        </div>
-        <div class="sk-card">
-          <div class="sk-head"><span class="sk-ic i-coral"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg></span><h3>Programming Languages</h3></div>
-          <div class="sk-tags"><span class="st hi">Python</span><span class="st">JavaScript</span><span class="st">TypeScript</span><span class="st">PHP</span><span class="st">SQL</span><span class="st">C++</span></div>
-        </div>
-        <div class="sk-card">
-          <div class="sk-head"><span class="sk-ic i-cyan"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg></span><h3>Big Data</h3></div>
-          <div class="sk-tags"><span class="st hi">Apache Kafka</span><span class="st">Apache Spark</span><span class="st">Hadoop</span><span class="st">Hive</span><span class="st">ETL Pipelines</span></div>
-        </div>
-        <div class="sk-card">
-          <div class="sk-head"><span class="sk-ic i-indigo"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><h3>Web &amp; DevOps</h3></div>
-          <div class="sk-tags"><span class="st hi">Docker</span><span class="st">REST APIs</span><span class="st">Angular</span><span class="st">Firebase</span><span class="st">Jenkins</span><span class="st">CodeIgniter</span></div>
-        </div>
-        <div class="sk-card">
-          <div class="sk-head"><span class="sk-ic i-green"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg></span><h3>Cybersecurity</h3></div>
-          <div class="sk-tags"><span class="st hi green">CEH Certified</span><span class="st">Penetration Testing</span><span class="st">Burp Suite</span><span class="st">Acunetix</span><span class="st">OWASP</span></div>
-        </div>
-        <div class="sk-card">
-          <div class="sk-head"><span class="sk-ic i-coral"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg></span><h3>Data Visualization</h3></div>
-          <div class="sk-tags"><span class="st hi">Plotly</span><span class="st">Matplotlib</span><span class="st">Seaborn</span><span class="st">Tableau</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESEARCH -->
-  <section id="research">
-    <div class="container">
-      <p class="sec-tag">Research</p>
-      <h2 class="sec-title">Research <em>Interests</em></h2>
-      <p class="sec-sub">Exploring frontiers of AI to solve real-world problems across healthcare, data engineering, and cybersecurity.</p>
-      <div class="r-grid">
-        <div class="r-card"><span class="r-num">01</span><h3>Generative AI &amp; GANs</h3><p>Conv1DTranspose generators paired with InceptionTime discriminators for high-fidelity physiological signal synthesis in privacy-preserving healthcare.</p><div class="r-tags"><span>GANs</span><span>Conv1D</span><span>Healthcare</span></div></div>
-        <div class="r-card"><span class="r-num">02</span><h3>Deep Learning Architectures</h3><p>CNN, RNN, and Transformer architectures for sequential time-series medical data processing, multi-class signal classification, and anomaly detection.</p><div class="r-tags"><span>CNNs</span><span>Transformers</span><span>Time-Series</span></div></div>
-        <div class="r-card"><span class="r-num">03</span><h3>Healthcare AI</h3><p>Privacy-preserving synthetic EHR generation, physiological signal processing, and ML-driven diagnostics that respect patient data confidentiality.</p><div class="r-tags"><span>EHR</span><span>Privacy</span><span>Signals</span></div></div>
-        <div class="r-card"><span class="r-num">04</span><h3>Big Data &amp; Analytics</h3><p>Real-time data streaming architectures with Apache Kafka and Spark. Designing scalable ETL pipelines for large-scale distributed data analytics.</p><div class="r-tags"><span>Kafka</span><span>Spark</span><span>ETL</span></div></div>
-        <div class="r-card"><span class="r-num">05</span><h3>Cybersecurity Research</h3><p>Penetration testing, AI-driven vulnerability assessment, and threat intelligence. CEH certified with hands-on enterprise security audit experience.</p><div class="r-tags"><span>PenTest</span><span>CEH</span><span>Threat Intel</span></div></div>
-        <div class="r-card"><span class="r-num">06</span><h3>Full Stack &amp; Cloud</h3><p>Scalable RESTful microservices and cloud-native applications. Production CI/CD pipelines with Docker, Firebase, and Jenkins for enterprise deployment.</p><div class="r-tags"><span>REST APIs</span><span>Docker</span><span>CI/CD</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="s-light">
-    <div class="container">
-      <p class="sec-tag">Projects</p>
-      <h2 class="sec-title">Featured <em>Work</em></h2>
-      <p class="sec-sub">Research and engineering across AI, data systems, full-stack development, and cybersecurity.</p>
-
-      <div class="feat-card">
-        <div class="feat-label">
-          <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>
-          Featured Research Project
-        </div>
-        <div class="feat-body">
-          <div class="feat-text">
-            <h3>GAN for Healthcare Data Synthesis</h3>
-            <p>Master's thesis developing a novel GAN architecture for synthesizing high-fidelity physiological signals. A Conv1DTranspose generator trains adversarially against an InceptionTime discriminator to produce realistic ECG and EEG data — enabling privacy-preserving medical AI without exposing real patient records.</p>
-            <div class="feat-meta">
-              <div><span class="mk">Role</span><span class="mv">Lead Researcher</span></div>
-              <div><span class="mk">Institution</span><span class="mv">AWKUM, Pakistan</span></div>
-              <div><span class="mk">Status</span><span class="badge-green">In Progress</span></div>
+          <div class="card skill-groups" data-reveal>
+            <div class="skill-group">
+              <h3 class="title-4">Machine learning</h3>
+              <div class="chip-list caption-4"><span class="chip">GANs</span><span class="chip">CNNs</span><span class="chip">LSTMs</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">scikit learn</span><span class="chip">OpenCV</span></div>
             </div>
-            <div class="feat-tags"><span class="st hi">Python</span><span class="st hi">PyTorch</span><span class="st">GANs</span><span class="st">Conv1DTranspose</span><span class="st">InceptionTime</span></div>
-            <a href="https://github.com/majid0110" target="_blank" rel="noopener" class="btn-sm">
-              <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              View on GitHub
-            </a>
-          </div>
-          <div class="feat-arch">
-            <div class="arch-flow">
-              <div class="af n1"><span>Latent Space</span><small>z ~ N(0,1)</small></div>
-              <div class="af-arr">↓</div>
-              <div class="af n2"><span>Generator</span><small>Conv1DTranspose</small></div>
-              <div class="af-arr">↓</div>
-              <div class="af n3"><span>Synthetic Signal</span><small>ECG / EEG</small></div>
-              <div class="af-arr">↓</div>
-              <div class="af n4"><span>Discriminator</span><small>InceptionTime</small></div>
-              <div class="af-arr">↓</div>
-              <div class="af n5"><span>Real / Fake</span><small>Adversarial Loss</small></div>
-              <div class="af-fb">↩ Gradient Feedback</div>
+            <div class="skill-group">
+              <h3 class="title-4">Time series and data</h3>
+              <div class="chip-list caption-4"><span class="chip">ARIMA</span><span class="chip">Prophet</span><span class="chip">pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Plotly</span></div>
+            </div>
+            <div class="skill-group">
+              <h3 class="title-4">Big data</h3>
+              <div class="chip-list caption-4"><span class="chip">Apache Kafka</span><span class="chip">Apache Spark</span><span class="chip">Hadoop</span><span class="chip">Hive</span></div>
+            </div>
+            <div class="skill-group">
+              <h3 class="title-4">Engineering</h3>
+              <div class="chip-list caption-4"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">TypeScript</span><span class="chip">PHP</span><span class="chip">C++</span><span class="chip">Docker</span><span class="chip">REST APIs</span></div>
+            </div>
+            <div class="skill-group">
+              <h3 class="title-4">Security</h3>
+              <div class="chip-list caption-4"><span class="chip">CEH certified</span><span class="chip">Burp Suite</span><span class="chip">OWASP</span></div>
+            </div>
+            <div class="skill-group">
+              <h3 class="title-4">Languages</h3>
+              <div class="chip-list caption-4"><span class="chip">Urdu (native)</span><span class="chip">English</span><span class="chip">Pashto</span></div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="proj-grid">
-        <div class="proj-card">
-          <div class="pc-top"><div class="pc-ico"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 8h10M7 12h4m1 8-4-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3l-4 4z"/></svg></div><a href="https://github.com/majid0110" target="_blank" rel="noopener" class="gh-ico" aria-label="GitHub"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a></div>
-          <h3>Real-Time Tweet Analysis</h3>
-          <p>Live tweet capture pipeline with NLP sentiment analysis, emotion detection, and trend monitoring at scale.</p>
-          <div class="pc-tags"><span>Python</span><span>Twitter API</span><span>NLP</span></div>
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow caption-1">For supervisors and recruiters</p>
+          <h2 id="faq-title" class="heading-2">Common questions</h2>
         </div>
-        <div class="proj-card">
-          <div class="pc-top"><div class="pc-ico"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15"/></svg></div><a href="https://github.com/majid0110" target="_blank" rel="noopener" class="gh-ico" aria-label="GitHub"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a></div>
-          <h3>Kafka Streaming System</h3>
-          <p>High-throughput real-time message streaming achieving sub-100ms latency for large-scale distributed data pipelines.</p>
-          <div class="pc-tags"><span>Kafka</span><span>Python</span><span>Distributed</span></div>
-        </div>
-        <div class="proj-card">
-          <div class="pc-top"><div class="pc-ico"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4"/></svg></div><a href="https://github.com/majid0110" target="_blank" rel="noopener" class="gh-ico" aria-label="GitHub"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a></div>
-          <h3>Hospital Management Dashboard</h3>
-          <p>Full-featured platform for patient records, appointments, billing, and staff with role-based access control.</p>
-          <div class="pc-tags"><span>PHP</span><span>CodeIgniter</span><span>MySQL</span></div>
-        </div>
-        <div class="proj-card">
-          <div class="pc-top"><div class="pc-ico"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg></div><a href="https://github.com/majid0110" target="_blank" rel="noopener" class="gh-ico" aria-label="GitHub"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a></div>
-          <h3>Car Washing Service App</h3>
-          <p>Cross-platform booking app with real-time scheduling, Stripe payments, and live push notifications.</p>
-          <div class="pc-tags"><span>Angular</span><span>Firebase</span><span>TypeScript</span></div>
-        </div>
-        <div class="proj-card">
-          <div class="pc-top"><div class="pc-ico"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"/></svg></div><a href="https://github.com/majid0110" target="_blank" rel="noopener" class="gh-ico" aria-label="GitHub"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a></div>
-          <h3>ProViewGolf REST API</h3>
-          <p>Scalable RESTful API for golf course data and tournament management with PostgreSQL and Redis caching.</p>
-          <div class="pc-tags"><span>PHP</span><span>PostgreSQL</span><span>Redis</span></div>
+        <div class="faq" data-reveal>
+          <details>
+            <summary class="title-3">Are you looking for a PhD position?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="answer body-6">Yes. I am looking for a PhD position in generative modeling, time series, or machine learning for biomedical signals, and I am open to programs outside Russia.</p>
+          </details>
+          <details>
+            <summary class="title-3">What is the status of your GAN paper?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="answer body-6">It is under revision at Pattern Recognition (Elsevier). The full training code is already public on <a href="https://github.com/majid0110/Conv1DTranspose-InceptionTime-ECG-GAN" target="_blank" rel="noopener">GitHub</a>.</p>
+          </details>
+          <details>
+            <summary class="title-3">What makes your GAN architecture different?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="answer body-6">The generator uses Conv1DTranspose layers to upsample noise into a full ECG sequence. The discriminator is InceptionTime, which runs convolutions with several kernel lengths in parallel, so it judges both sharp QRS peaks and the slower P and T waves.</p>
+          </details>
+          <details>
+            <summary class="title-3">Where are you studying now?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="answer body-6">I am an MSc Data Science student at NUST MISIS in Moscow (2025 to 2027). Before that I completed an MS in Computer Science at Abdul Wali Khan University Mardan with a thesis grade of 4.0 out of 4.0.</p>
+          </details>
+          <details>
+            <summary class="title-3">Do you have industry experience?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="answer body-6">Two years as a Machine Learning Engineer at RegexByte IT Solutions, six months of part time penetration testing at Secure Purple, plus earlier work at Mindstorm Studios and UNDP.</p>
+          </details>
+          <details>
+            <summary class="title-3">Which languages do you speak?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="answer body-6">Urdu (native), English, and Pashto.</p>
+          </details>
+          <details>
+            <summary class="title-3">What is the fastest way to reach you?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+            <p class="answer body-6">Email <a href="mailto:maajid.kkhan@gmail.com">maajid.kkhan@gmail.com</a> or use the form below.</p>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PUBLICATIONS -->
-  <section id="publications">
-    <div class="container">
-      <p class="sec-tag">Publications</p>
-      <h2 class="sec-title">Research <em>Papers</em></h2>
-      <div class="pub-card">
-        <div class="pub-top">
-          <span class="pub-status">Under Review · 2025</span>
-          <div class="pub-actions">
-            <a href="https://scholar.google.com/citations?user=rMFT2MgAAAAJ" target="_blank" rel="noopener" class="btn-sm">Google Scholar</a>
-            <a href="https://researchgate.net/profile/Majid-Khan-85" target="_blank" rel="noopener" class="btn-sm">ResearchGate</a>
+    <!-- FINAL CTA + CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container cta-wrap">
+        <div class="cta-copy" data-reveal>
+          <p class="eyebrow caption-1">Contact</p>
+          <h2 id="contact-title" class="heading-2">Have a position in generative modeling?</h2>
+          <p class="body-3 muted">Send a short note about your lab or project. I read every message myself.</p>
+          <div>
+            <a href="mailto:maajid.kkhan@gmail.com?subject=Research%20position" class="btn btn-primary button-md">Discuss a research position <i class="ph ph-arrow-right arrow" aria-hidden="true"></i></a>
           </div>
-        </div>
-        <h3 class="pub-title">High-Fidelity Physiological Signal Synthesis Using Generative Adversarial Networks with Conv1DTranspose Generator and InceptionTime Discriminator</h3>
-        <p class="pub-authors"><strong>Majid Khan</strong> &amp; Rahim Khan <span class="pub-affil">— Dept. of Computer Science, AWKUM, Pakistan</span></p>
-        <p class="pub-abs">This research presents a novel GAN framework for synthesizing realistic physiological signals (ECG, EEG) using a Conv1DTranspose generator paired with an InceptionTime discriminator. The work addresses critical data scarcity in medical AI while fully preserving patient privacy through high-quality synthetic generation.</p>
-        <div class="pub-kw"><span>Generative Adversarial Networks</span><span>Signal Synthesis</span><span>Conv1DTranspose</span><span>InceptionTime</span><span>Healthcare AI</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience" class="s-light">
-    <div class="container">
-      <p class="sec-tag">Experience</p>
-      <h2 class="sec-title">Professional <em>Journey</em></h2>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-left"><div class="tl-dot active"></div><div class="tl-line"></div></div>
-          <div class="tl-card">
-            <div class="tl-head"><div><h3>ML Engineer / Programmer</h3><span class="tl-co">RegexByte IT Solutions</span></div><div class="tl-date"><span class="tl-period">Jan 2023 — Present</span><span class="tl-now">Current</span></div></div>
-            <ul class="tl-ul"><li>Designed and deployed production ML pipelines for real-world data processing</li><li>Led full-stack development of AI-integrated web applications and REST APIs</li><li>Conducted applied AI/ML research and mentored junior engineers</li><li>Built microservices with Docker and Jenkins CI/CD pipelines</li></ul>
-            <div class="tl-tags"><span>Python</span><span>PyTorch</span><span>Docker</span><span>REST APIs</span><span>Jenkins</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
-          <div class="tl-card">
-            <div class="tl-head"><div><h3>Penetration Tester</h3><span class="tl-co">Secure Purple</span></div><div class="tl-date"><span class="tl-period">Feb 2024 — Jul 2024</span></div></div>
-            <ul class="tl-ul"><li>Conducted penetration testing for UET Peshawar and PEC</li><li>Performed threat intelligence analysis and vulnerability assessments</li><li>Delivered security reports with detailed remediation roadmaps</li></ul>
-            <div class="tl-tags"><span>Burp Suite</span><span>Acunetix</span><span>Kali Linux</span><span>OWASP</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
-          <div class="tl-card">
-            <div class="tl-head"><div><h3>Programmer Intern</h3><span class="tl-co">Mindstorm Studios</span></div><div class="tl-date"><span class="tl-period">Jul 2022 — Sep 2022</span></div></div>
-            <ul class="tl-ul"><li>Built responsive full-stack web applications with modern UI/UX</li><li>Optimized backend performance and database query efficiency</li></ul>
-            <div class="tl-tags"><span>JavaScript</span><span>PHP</span><span>MySQL</span></div>
-          </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-left"><div class="tl-dot"></div></div>
-          <div class="tl-card">
-            <div class="tl-head"><div><h3>SQA Training</h3><span class="tl-co">UNDP</span></div><div class="tl-date"><span class="tl-period">Jan 2021 — Mar 2021</span></div></div>
-            <ul class="tl-ul"><li>Software quality assurance methodologies and best practices</li><li>Test automation frameworks and structured testing workflows</li></ul>
-            <div class="tl-tags"><span>SQA</span><span>Test Automation</span><span>QA</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <p class="sec-tag">Contact</p>
-      <h2 class="sec-title">Let's <em>Connect</em></h2>
-      <p class="sec-sub">Research collaboration, AI projects, or career opportunities — I'd love to hear from you.</p>
-      <div class="contact-grid">
-        <div class="contact-left">
-          <div class="ci-list">
-            <a href="mailto:majidse0110@gmail.com" class="ci-row"><div class="ci-ic"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><span class="ci-lbl">Email</span><span class="ci-val">majidse0110@gmail.com</span></div></a>
-            <a href="tel:+923105288044" class="ci-row"><div class="ci-ic"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><span class="ci-lbl">Phone</span><span class="ci-val">(+92) 310 5288044</span></div></a>
-            <div class="ci-row"><div class="ci-ic"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><span class="ci-lbl">Location</span><span class="ci-val">Mardan, Pakistan</span></div></div>
+          <div class="contact-list">
+            <a href="mailto:maajid.kkhan@gmail.com" class="contact-row"><i class="ph ph-envelope-simple" aria-hidden="true"></i><span><span class="lbl caption-4">Email</span><span class="body-5">maajid.kkhan@gmail.com</span></span></a>
+            <div class="contact-row"><i class="ph ph-map-pin" aria-hidden="true"></i><span><span class="lbl caption-4">Based in</span><span class="body-5">Moscow, Russia · from Mardan, Pakistan</span></span></div>
           </div>
           <div class="socials">
-            <a href="https://github.com/majid0110" target="_blank" rel="noopener" class="soc" aria-label="GitHub"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
-            <a href="https://linkedin.com/in/majid0110" target="_blank" rel="noopener" class="soc" aria-label="LinkedIn"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-            <a href="https://kaggle.com/majid0110" target="_blank" rel="noopener" class="soc" aria-label="Kaggle"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.336z"/></svg></a>
-            <a href="https://scholar.google.com/citations?user=rMFT2MgAAAAJ" target="_blank" rel="noopener" class="soc" aria-label="Google Scholar"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
-            <a href="https://researchgate.net/profile/Majid-Khan-85" target="_blank" rel="noopener" class="soc" aria-label="ResearchGate"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zm-7.95 18.333c-3.332 0-5.63-2.222-5.63-5.55s2.298-5.546 5.63-5.546c1.547 0 2.84.523 3.836 1.47l-1.596 1.534c-.44-.417-1.183-.89-2.24-.89-1.92 0-3.486 1.586-3.486 3.432s1.566 3.436 3.486 3.436c2.225 0 3.06-1.596 3.19-2.42h-3.19v-1.992h5.336c.057.302.096.6.096.997 0 3.435-2.3 5.53-5.432 5.53z"/></svg></a>
-            <a href="https://x.com/majid_0110" target="_blank" rel="noopener" class="soc" aria-label="X"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://github.com/majid0110" target="_blank" rel="noopener" class="btn btn-ghost button-sm"><i class="ph ph-github-logo" aria-hidden="true"></i>GitHub</a>
+            <a href="https://linkedin.com/in/majid0110" target="_blank" rel="noopener" class="btn btn-ghost button-sm"><i class="ph ph-linkedin-logo" aria-hidden="true"></i>LinkedIn</a>
+            <a href="https://scholar.google.com/citations?user=rMFT2MgAAAAJ" target="_blank" rel="noopener" class="btn btn-ghost button-sm"><i class="ph ph-graduation-cap" aria-hidden="true"></i>Scholar</a>
+            <a href="https://researchgate.net/profile/Majid-Khan-85" target="_blank" rel="noopener" class="btn btn-ghost button-sm"><i class="ph ph-flask" aria-hidden="true"></i>ResearchGate</a>
+            <a href="https://kaggle.com/majid0110" target="_blank" rel="noopener" class="btn btn-ghost button-sm"><i class="ph ph-chart-bar" aria-hidden="true"></i>Kaggle</a>
+            <a href="https://x.com/majid_0110" target="_blank" rel="noopener" class="btn btn-ghost button-sm"><i class="ph ph-x-logo" aria-hidden="true"></i>X</a>
           </div>
         </div>
-        <form id="contact-form" class="contact-form" action="https://formspree.io/f/xlgwqjqd" method="POST">
+
+        <form id="contact-form" class="card form" action="https://formspree.io/f/xlgwqjqd" method="POST" novalidate data-reveal>
           <div class="form-row">
-            <div class="fg"><label for="f-name">Name</label><input type="text" id="f-name" name="name" placeholder="Your name" required autocomplete="name"></div>
-            <div class="fg"><label for="f-email">Email</label><input type="email" id="f-email" name="email" placeholder="you@email.com" required autocomplete="email"></div>
+            <div class="field">
+              <label for="f-name" class="caption-1">Name</label>
+              <input type="text" id="f-name" name="name" placeholder="Dr. Ingrid Solberg" required autocomplete="name">
+              <span class="err caption-5" id="f-name-err">Please enter your name.</span>
+            </div>
+            <div class="field">
+              <label for="f-email" class="caption-1">Email</label>
+              <input type="email" id="f-email" name="email" placeholder="you@university.edu" required autocomplete="email">
+              <span class="err caption-5" id="f-email-err">Enter a valid email, like name@university.edu.</span>
+            </div>
           </div>
-          <div class="fg"><label for="f-subj">Subject</label><input type="text" id="f-subj" name="subject" placeholder="Research collaboration, opportunity..."></div>
-          <div class="fg"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" placeholder="Tell me about your project or idea..." required></textarea></div>
-          <button type="submit" id="form-btn" class="btn-primary full">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-            Send Message
-          </button>
-          <p id="form-status" role="status" aria-live="polite"></p>
+          <div class="field">
+            <label for="f-subj" class="caption-1">Subject <span class="dim">(optional)</span></label>
+            <input type="text" id="f-subj" name="subject" placeholder="PhD position in generative modeling">
+          </div>
+          <div class="field">
+            <label for="f-msg" class="caption-1">Message</label>
+            <textarea id="f-msg" name="message" rows="5" placeholder="A few lines about the lab, the project, and the timeline." required></textarea>
+            <span class="err caption-5" id="f-msg-err">Please write a short message.</span>
+          </div>
+          <button type="submit" id="form-btn" class="btn btn-primary button-md">Send message <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+          <p id="form-status" class="form-status caption-2" role="status" aria-live="polite"></p>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- FOOTER -->
   <footer>
-    <div class="container">
-      <div class="ft-inner">
-        <a href="#top" class="logo ft-logo" aria-label="Back to top">Majid</a>
-        <p>Building intelligent systems at the frontier of AI &amp; research.</p>
-        <nav aria-label="Footer">
-          <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
-          <a href="#publications">Papers</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-        </nav>
-      </div>
-      <div class="ft-bottom">
-        <span>&copy; 2025 Majid Khan &middot; Mardan, Pakistan</span>
-        <a href="#top" class="top-btn">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>Top
-        </a>
-      </div>
+    <div class="container footer-grid">
+      <p class="caption-2 dim">© <span id="year">2026</span> Majid Khan</p>
+      <nav class="footer-links caption-2" aria-label="Footer">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="privacy.html">Privacy and terms</a>
+        <a href="#top">Back to top</a>
+      </nav>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
